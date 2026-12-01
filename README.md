@@ -1,25 +1,45 @@
-Fall 2021 Data Science Intern Challenge 
+# Shopify Challenge | Order Value and SQL Analysis
 
-Please complete the following questions, and provide your thought process/work. You can attach your work in a text file, link, etc. on the application page. Please ensure answers are easily visible for reviewers!
+What does a typical sneaker order look like when a few shops dominate sales? I analyzed **5,000 orders across 100 shops** with Python and completed a separate SQL exercise on order and fulfillment data. The mean order value was **$3,145.13**, while the median was **$284**.
 
+[Order workbook](Shopify.xlsx) · [Reproduce the charts](analysis/verify.py) · [Reviewed SQL queries](analysis/challenge.sql) · [Original notebook](Sneakers_2021.ipynb)
 
-Question 1: 
-Given some sample data, write a program to answer the following: click here to access the required data set
+## What I built
 
-On Shopify, we have exactly 100 sneaker shops, and each of these shops sells only one model of shoe. We want to do some analysis of the average order value (AOV). When we look at orders data over a 30 day window, we naively calculate an AOV of $3145.13. Given that we know these shops are selling sneakers, a relatively affordable item, something seems wrong with our analysis. 
+I used pandas to check order-level data, calculate mean and median order values, and investigate the shops behind the gap. In the SQL exercise, I joined the order, shipper, employee, customer, and product tables to answer three operational questions.
 
-Think about what could be going wrong with our calculation. Think about a better way to evaluate this data. 
-What metric would you report for this dataset?
-What is its value?
+## What I found
 
+### The median better describes a typical order in this sample
 
-Question 2: 
-For this question you’ll need to use SQL. Follow this link to access the data set required for the challenge. 
-Please use queries to answer the following questions. Paste your queries along with your final numerical answers below.
+The workbook’s mean is **$3,145.13** and its median is **$284**. The mean summarizes total order value per order, while the median shows the midpoint of the observed orders.
 
-How many orders were shipped by Speedy Express in total?
+![Mean and median order value](charts/order-value.svg)
 
-What is the last name of the employee with the most orders?
+### Two groups accounted for 90.5% of recorded order value
 
-What product was ordered the most by customers in Germany?
+**17 bulk orders from shop 42** accounted for **76.1%** of order value. **46 orders from shop 78** accounted for another **14.4%**.
 
+![Share of recorded order value by group](charts/revenue-concentration.svg)
+
+### The two groups had different patterns
+
+Shop 42’s bulk orders contained **2,000 items per order** at an implied **$352 per item**. Shop 78’s recorded order value implied **$25,725 per item**. That difference gives an analyst two specific checks: verify the bulk quantities and confirm the unusually high recorded item price.
+
+![Implied order value per item by group](charts/implied-item-value.svg)
+
+## How I verified it
+
+- Recomputed the figures from the workbook, checked that order IDs were unique and amounts and quantities were positive, and calculated shares against the full order-value total. The workbook median corrects the original write-up’s $280 figure.
+- Reviewed the SQL and grouped employees and products by identifier so matching names cannot merge distinct entities. The revised queries passed a synthetic SQLite check. The original SQL tables are separate from the workbook and aren't included here. The [original SQL answers](Answers.md) remain available, and their reported counts are unverified against the original tables.
+
+```bash
+python -m pip install pandas==2.2.3 openpyxl matplotlib==3.10.8
+python analysis/verify.py
+```
+
+## What action it supports
+
+Report the median when describing a typical purchase and keep the mean for reporting total value per order. Show the concentration alongside both measures, and validate the unusual quantities and prices before deciding whether they should be treated separately in reporting.
+
+[Original challenge prompt](https://github.com/Majeedraheem/Shopify-Data-Science-Intern-Challenge/blob/0e43a379a55448543d3a913e047ccacf5649f28a/README.md)
