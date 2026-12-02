@@ -1,6 +1,8 @@
 # Shopify Challenge | Order Value and SQL Analysis
 
-What does a typical sneaker order look like when a few shops dominate sales? I analyzed **5,000 orders across 100 shops** with Python and completed a separate SQL exercise on order and fulfillment data. The mean order value was **$3,145.13**, while the median was **$284**.
+I built a Python analysis of **5,000 sneaker orders across 100 shops** to decide how a marketplace team should report a typical order and investigate unusually large transactions. I also wrote SQL queries for a separate fulfillment dataset.
+
+**Main finding.** The mean order value was **$3,145.13**, while the median was **$284**. Just **63 orders accounted for 90.5%** of recorded order value. The analysis separates high quantities from unusually high implied prices so each can be checked.
 
 [Order workbook](Shopify.xlsx) · [Reproduce the charts](analysis/verify.py) · [Reviewed SQL queries](analysis/challenge.sql) · [Original notebook](Sneakers_2021.ipynb)
 
